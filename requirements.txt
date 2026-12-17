@@ -1,0 +1,5 @@
+google-adk==2.17.0
+google-genai==3.11.1
+fastapi==0.168.1
+uvicorn[standard]==0.58.0
+python-dotenv==1.2.4

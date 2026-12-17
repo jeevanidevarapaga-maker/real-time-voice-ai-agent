@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice AI Agent</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+  button { font: inherit; padding: .6rem 1.4rem; cursor: pointer; }
+  #log { display: flex; flex-direction: column; gap: .5rem; margin-top: 1.5rem; }
+  #log p { margin: 0; padding: .5rem .8rem; border-radius: .8rem; border: 1px solid #8886; max-width: 85%; }
+  #log .user { align-self: flex-end; background: #3b82f633; }
+</style>
+</head>
+<body>
+  <h1>Voice AI Agent</h1>
+  <button id="toggle">Start talking</button>
+  <span id="status" role="status">Not connected</span>
+  <div id="log"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
