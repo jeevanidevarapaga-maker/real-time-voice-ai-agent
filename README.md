@@ -15,8 +15,13 @@ uvicorn app.main:app --reload
 Open http://localhost:8000, click **Start talking** and allow the microphone.
 
 ## How it works
-Mic -> AudioWorklet (16 kHz PCM) -> WebSocket -> FastAPI -> ADK `LiveRequestQueue` -> Gemini Live
-Gemini Live -> ADK `run_live` events -> WebSocket -> browser playback (24 kHz PCM)
+```mermaid
+flowchart LR
+    B[Browser<br>mic and speaker] <-->|WebSocket, PCM audio| F[FastAPI server]
+    F <-->|LiveRequestQueue / run_live| A[Google ADK agent]
+    A <-->|bidirectional stream| G[Gemini Live API]
+```
+The browser sends 16 kHz audio and plays back 24 kHz audio.
 
 - **Async handling:** one task sends audio up, another reads model events; either ending cleans up both.
 - **Interruption:** Gemini detects speech and ADK emits `interrupted`; the browser drops queued audio.
