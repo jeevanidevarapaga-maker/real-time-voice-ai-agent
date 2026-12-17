@@ -5,19 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voice AI Agent</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
-  button { font: inherit; padding: .6rem 1.4rem; cursor: pointer; }
-  #log { display: flex; flex-direction: column; gap: .5rem; margin-top: 1.5rem; }
-  #log p { margin: 0; padding: .5rem .8rem; border-radius: .8rem; border: 1px solid #8886; max-width: 85%; }
-  #log .user { align-self: flex-end; background: #3b82f633; }
+  :root { color-scheme: light dark; --bg: #f3f6f8; --card: #fff; --text: #172330; --line: #d5dee5; --accent: #0f766e; --mine: #d5efec; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1720; --card: #19232e; --text: #e7edf2; --line: #2d3b48; --mine: #134e4a; }
+  }
+  body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); max-width: 38rem; margin: 0 auto; padding: 2rem 1rem; line-height: 1.5; }
+  header { text-align: center; }
+  h1 { margin: 0; }
+  button { font: inherit; font-weight: 600; margin: .5rem; padding: .8rem 2rem; border: 0; border-radius: 2rem; background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  #status { display: block; font-size: .9rem; opacity: .75; }
+  #log { display: flex; flex-direction: column; gap: .6rem; margin-top: 1.5rem; }
+  #log p { margin: 0; padding: .6rem .9rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--card); max-width: 85%; }
+  #log .user { align-self: flex-end; background: var(--mine); }
 </style>
 </head>
 <body>
-  <h1>Voice AI Agent</h1>
-  <button id="toggle">Start talking</button>
-  <span id="status" role="status">Not connected</span>
-  <div id="log"></div>
+  <header>
+    <h1>Voice AI Agent</h1>
+    <p>Speak naturally. You can interrupt at any time.</p>
+    <button id="toggle">Start talking</button>
+    <span id="status" role="status">Not connected</span>
+  </header>
+  <main id="log" aria-live="polite"></main>
   <script src="/static/app.js"></script>
 </body>
 </html>
